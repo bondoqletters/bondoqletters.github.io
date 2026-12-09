@@ -951,3 +951,4 @@ a.song-play svg{width:22px;height:22px;margin-inline-start:2px}
 [dir="rtl"] .qz-say { left: auto; right: 6px; }
 .qz-opt { cursor: pointer; }
 @media (max-width: 420px) { .qz-say { width: 26px; height: 26px; } }
+.qz-say::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
