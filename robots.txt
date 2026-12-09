@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /reset.html
+Disallow: /print/
+
+Sitemap: https://bondoqletters.github.io/sitemap.xml
