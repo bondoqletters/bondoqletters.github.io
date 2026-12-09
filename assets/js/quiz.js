@@ -51,9 +51,36 @@
       '<p class="qz-ask">' + q.ask + "</p></div>";
   }
 
+  var SPEAKER_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">' +
+    '<path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4z" fill="currentColor"/>' +
+    '<path d="M15.6 9a4.6 4.6 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<path d="M18.2 6.6a8 8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function sayAttrs(opt) {
+    if (!opt || !opt.say) return "";
+    var a = ' data-say="' + esc(opt.say) + '" data-lang="' + esc(opt.lang || "ar-EG") + '"';
+    if (opt.audio) a += ' data-audio="' + esc(opt.audio) + '"';
+    return a;
+  }
+
+  function speakerBtn(opt) {
+    if (!opt || !opt.say) return "";
+    return '<span class="qz-say" role="button" tabindex="0" aria-label="اسمع ' + esc(opt.say) + '"' +
+      sayAttrs(opt) + ">" + SPEAKER_SVG + "</span>";
+  }
+
   function optionNode(opt, q) {
     var b = el("button", "qz-opt");
     b.type = "button";
+    if (opt.say) b.setAttribute("data-say", opt.say);
+    if (opt.say) {
+      b.setAttribute("data-lang", opt.lang || "ar-EG");
+      if (opt.audio) b.setAttribute("data-audio", opt.audio);
+    }
     if (opt.img) {
       b.innerHTML = '<img src="' + opt.img + '" alt="" width="64" height="64">' +
         (opt.label ? "<span>" + opt.label + "</span>" : "");
@@ -65,7 +92,13 @@
     } else {
       b.textContent = opt.label || "";
     }
-    b.addEventListener("click", function () { answer(b, opt, q); });
+    if (opt.say) b.insertAdjacentHTML("beforeend", speakerBtn(opt));
+    b.addEventListener("click", function (e) {
+      /* دوسة على زرار الصوت = يسمع بس من غير ما يجاوب */
+      if (e.target.closest && e.target.closest(".qz-say")) return;
+      if (b.getAttribute("data-locked") === "1") return;
+      answer(b, opt, q);
+    });
     return b;
   }
 
@@ -81,7 +114,7 @@
     } else {
       wrongThis = true;
       node.classList.add("no");
-      node.disabled = true;
+      node.setAttribute("data-locked", "1");
       if (misses.indexOf(q.key) === -1) misses.push(q.key);
       setTimeout(function () { node.classList.remove("no"); }, 420);
     }
