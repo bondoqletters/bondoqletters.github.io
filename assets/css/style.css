@@ -1005,3 +1005,10 @@ a.song-play svg{width:22px;height:22px;margin-inline-start:2px}
 @media (min-width:761px) and (max-width:1150px){
   .more-menu{inset-inline-start:auto;inset-inline-end:0;max-width:calc(100vw - 24px)}
 }
+
+/* تابلت صغير (761–900): الهيدر يلف بدل ما يطلع برة الشاشة */
+@media (min-width:761px) and (max-width:900px){
+  .head-inner{flex-wrap:wrap;row-gap:6px;padding-block:8px}
+  .nav{flex-wrap:wrap;justify-content:flex-start;row-gap:4px}
+  .nav a,.nav summary{font-size:14.5px;padding:7px 9px}
+}
