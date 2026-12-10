@@ -1012,3 +1012,12 @@ a.song-play svg{width:22px;height:22px;margin-inline-start:2px}
   .nav{flex-wrap:wrap;justify-content:flex-start;row-gap:4px}
   .nav a,.nav summary{font-size:14.5px;padding:7px 9px}
 }
+
+/* الفيديو الكامل أعلى صفحة الفيديوهات */
+.vid-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:center;background:linear-gradient(180deg,#eaf6ff,#d9effc);border:2px solid var(--line);border-radius:22px;padding:16px;margin:24px 0 10px}
+.vid-feature-video{min-width:0}
+.vid-feature-body h2{font-family:var(--display);font-size:22px;line-height:1.45;margin:10px 0 8px;color:var(--ink)}
+.vid-feature-body p{margin:0 0 12px;color:var(--ink-soft);font-weight:600}
+@media (max-width:860px){.vid-feature{grid-template-columns:1fr;padding:12px}}
+.story-full{margin:10px 0 22px;font-weight:700}
+.story-full a{color:var(--coral-dark);text-decoration:none;border-bottom:2px dashed rgba(207,77,49,.4);padding-bottom:2px}
