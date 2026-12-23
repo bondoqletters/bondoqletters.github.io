@@ -365,6 +365,9 @@ a.lcard:hover{transform:translateY(-3px);box-shadow:0 10px 0 rgba(58,42,33,.08)}
 .tile b{font-family:var(--display);font-size:29px;line-height:1.1}
 .tile small{font-size:12px;line-height:1}
 .tile.num b{font-size:33px}
+.tile.live{border-style:solid;border-color:var(--line);color:var(--ink);background:#fff;box-shadow:0 5px 0 rgba(58,42,33,.07);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.tile.live:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(58,42,33,.09)}
+.tile.live small{color:var(--coral-dark);font-weight:700}
 
 /* ---------- الشخصيات ---------- */
 .chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
